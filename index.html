@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f1e3c4">
+    <title>Ruang Reaksi — Kimia Dasar</title>
+    <style>
+        :root {
+            --plum: #774d78;
+            --lilac: #af8eb1;
+            --sage: #b7d0cc;
+            --cream: #f1e3c4;
+            --ink: #342b36;
+            --paper: #fbf8f0;
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y proximity;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        a { color: inherit; }
+
+        .topbar {
+            position: fixed;
+            z-index: 5;
+            top: 0;
+            left: 0;
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 7vw;
+            border-bottom: 1px solid rgb(119 77 120 / 12%);
+            background: rgb(251 248 240 / 88%);
+            backdrop-filter: blur(14px);
+        }
+
+        .scroll-progress {
+            position: absolute;
+            right: 0;
+            bottom: -1px;
+            left: 0;
+            height: 2px;
+            background: rgb(119 77 120 / 15%);
+            pointer-events: none;
+        }
+
+        .scroll-progress span {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: var(--plum);
+            transition: width 80ms linear;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--plum);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.13em;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--plum);
+            color: var(--cream);
+            font-size: 17px;
+        }
+
+        .navigation {
+            display: flex;
+            gap: clamp(16px, 3vw, 38px);
+        }
+
+        .navigation a {
+            color: #6e6470;
+            font-size: 12px;
+            font-weight: 650;
+            text-decoration: none;
+            transition: color 160ms ease;
+        }
+
+        .navigation a:hover,
+        .navigation a:focus-visible { color: var(--plum); }
+
+        .section {
+            position: relative;
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            overflow: hidden;
+            padding: 110px 8vw 70px;
+            scroll-snap-align: start;
+        }
+
+        .section-art {
+            position: absolute;
+            z-index: 0;
+            width: clamp(130px, 17vw, 210px);
+            height: auto;
+            opacity: 0.34;
+            pointer-events: none;
+            animation: art-float 7s ease-in-out infinite;
+        }
+
+        .section-art--atom {
+            top: 12%;
+            right: 4vw;
+            color: var(--plum);
+        }
+
+        .section-art--flask {
+            bottom: 5%;
+            left: 3vw;
+            width: clamp(110px, 14vw, 170px);
+            color: var(--plum);
+            animation-delay: -2.5s;
+        }
+
+        .section-art--leaf {
+            top: 7%;
+            right: 4vw;
+            width: clamp(130px, 16vw, 195px);
+            color: var(--cream);
+            animation-delay: -4s;
+        }
+
+        @keyframes art-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero {
+            background:
+                radial-gradient(ellipse at 75% 48%, rgb(255 255 255 / 55%), transparent 38%),
+                linear-gradient(180deg, #fcefd2 0%, #f8dde0 55%, #e4d6ee 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 48%;
+            max-width: 580px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 22px;
+            color: var(--plum);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 24px;
+            height: 1px;
+            background: currentColor;
+            content: "";
+        }
+
+        h1, h2, h3, p { margin-top: 0; }
+
+        h1 {
+            margin-bottom: 22px;
+            color: var(--plum);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(52px, 7.2vw, 94px);
+            font-weight: 500;
+            letter-spacing: -0.07em;
+            line-height: 0.94;
+        }
+
+        h1 em {
+            color: #99749d;
+            font-weight: 400;
+        }
+
+        .hero-copy {
+            max-width: 410px;
+            margin-bottom: 30px;
+            color: #716674;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .hero-link {
+            display: inline-flex;
+            min-height: 46px;
+            align-items: center;
+            gap: 22px;
+            padding: 0 19px;
+            border-radius: 3px;
+            background: var(--plum);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 160ms ease, background 160ms ease;
+        }
+
+        .hero-link:hover {
+            transform: translateY(-2px);
+            background: #624063;
+        }
+
+        .hero-link span { font-size: 18px; line-height: 1; }
+
+        .hero-visual {
+            position: absolute;
+            top: 10%;
+            right: 2%;
+            bottom: 4%;
+            width: 57%;
+            min-height: 460px;
+        }
+
+        #chemistry-scene {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+
+        .scene-caption {
+            position: absolute;
+            right: 12%;
+            bottom: 9%;
+            color: #75697a;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .section-index {
+            position: absolute;
+            right: 8vw;
+            bottom: 34px;
+            color: rgb(119 77 120 / 55%);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+        }
+
+        .members { background: linear-gradient(180deg, #e4d6ee 0%, #d3ddf1 50%, #c9e7ec 100%); }
+
+        .section-inner {
+            position: relative;
+            z-index: 1;
+            width: min(1050px, 100%);
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            max-width: 640px;
+            margin-bottom: 46px;
+        }
+
+        .section-heading .eyebrow { margin-bottom: 16px; }
+
+        h2 {
+            margin-bottom: 14px;
+            color: var(--plum);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(38px, 5vw, 62px);
+            font-weight: 500;
+            letter-spacing: -0.055em;
+            line-height: 1.04;
+        }
+
+        .section-heading > p:last-child {
+            max-width: 490px;
+            margin-bottom: 0;
+            color: #5e6868;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .member-card {
+            min-height: 220px;
+            padding: 27px;
+            border: 1px solid rgb(119 77 120 / 16%);
+            background: rgb(251 248 240 / 72%);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgb(52 43 54 / 9%);
+        }
+
+        .member-number {
+            display: grid;
+            width: 43px;
+            height: 43px;
+            margin-bottom: 33px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--lilac);
+            color: white;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+        }
+
+        .member-card h3 {
+            margin-bottom: 6px;
+            color: var(--plum);
+            font-size: 17px;
+        }
+
+        .member-card p {
+            margin-bottom: 0;
+            color: #788080;
+            font-size: 12px;
+        }
+
+        .summary { background: linear-gradient(180deg, #c9e7ec 0%, #e6f1ea 45%, #fcefd2 100%); }
+
+        .summary-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: start;
+            gap: 28px;
+        }
+
+        .summary .section-heading {
+            position: static;
+            max-width: 720px;
+            margin-bottom: 0;
+        }
+
+        .summary .section-heading > p:last-child { color: #77707a; }
+
+        .topic-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .topic {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            align-items: center;
+            gap: 14px;
+            min-height: 112px;
+            padding: 16px;
+            border: 1px solid rgb(119 77 120 / 13%);
+            background: white;
+        }
+
+        .topic-number {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 50%;
+            background: #eee4ed;
+            color: #9a719d;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 15px;
+        }
+
+        .topic h3 {
+            margin: 2px 0 7px;
+            color: var(--plum);
+            font-size: 15px;
+        }
+
+        .topic p {
+            margin: 0;
+            color: #77707a;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .summary-note {
+            margin: 20px 0 0;
+            padding: 16px 19px;
+            border-left: 3px solid var(--lilac);
+            background: #f5eff4;
+            color: #675a68;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .lab-entry {
+            background:
+                radial-gradient(ellipse at 82% 45%, rgb(175 142 177 / 24%), transparent 36%),
+                #4b354e;
+            color: var(--paper);
+        }
+
+        .lab-layout {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            align-items: center;
+            gap: 9%;
+        }
+
+        .lab-entry .section-heading {
+            max-width: 520px;
+            margin-bottom: 0;
+        }
+
+        .lab-entry .eyebrow { color: var(--cream); }
+        .lab-entry h2 { color: var(--paper); }
+
+        .lab-entry .section-heading > p:last-child {
+            margin-bottom: 26px;
+            color: rgb(251 248 240 / 76%);
+        }
+
+        .lab-button {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            gap: 20px;
+            padding: 0 22px;
+            border: 1px solid var(--cream);
+            border-radius: 3px;
+            background: var(--cream);
+            color: var(--plum);
+            font-size: 12px;
+            font-weight: 750;
+            text-decoration: none;
+            transition: transform 160ms ease, background 160ms ease;
+        }
+
+        .lab-button:hover {
+            transform: translateY(-2px);
+            background: white;
+        }
+
+        .lab-button span { font-size: 18px; }
+
+        .lab-panel {
+            padding: clamp(22px, 3.5vw, 38px);
+            border: 1px solid rgb(241 227 196 / 27%);
+            background: rgb(255 255 255 / 6%);
+            backdrop-filter: blur(8px);
+        }
+
+        .lab-panel-label {
+            margin-bottom: 22px;
+            color: var(--cream);
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .lab-features {
+            display: grid;
+            gap: 12px;
+        }
+
+        .lab-feature {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            align-items: center;
+            gap: 14px;
+            padding: 15px;
+            background: rgb(255 255 255 / 7%);
+        }
+
+        .lab-feature-mark {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border: 1px solid rgb(241 227 196 / 40%);
+            border-radius: 50%;
+            color: var(--cream);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 14px;
+        }
+
+        .lab-feature h3 {
+            margin: 0 0 4px;
+            color: var(--paper);
+            font-size: 13px;
+        }
+
+        .lab-feature p {
+            margin: 0;
+            color: rgb(251 248 240 / 66%);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .lab-safety {
+            margin: 16px 0 0;
+            color: rgb(251 248 240 / 62%);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .lab-entry .section-index { color: rgb(241 227 196 / 65%); }
+
+        .scroll-reveal-ready [data-reveal] {
+            opacity: 0;
+            translate: 0 24px;
+            transition: opacity 650ms ease, translate 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .scroll-reveal-ready [data-reveal="left"] { translate: -24px 0; }
+        .scroll-reveal-ready [data-reveal="right"] { translate: 24px 0; }
+
+        .scroll-reveal-ready [data-reveal].is-visible {
+            opacity: 1;
+            translate: 0 0;
+        }
+
+        .scroll-reveal-ready .member-card:nth-child(2),
+        .scroll-reveal-ready .topic:nth-child(2) { transition-delay: 90ms; }
+
+        .scroll-reveal-ready .member-card:nth-child(3),
+        .scroll-reveal-ready .topic:nth-child(3) { transition-delay: 180ms; }
+
+        .scroll-reveal-ready .topic:nth-child(4) { transition-delay: 270ms; }
+
+        @media (max-width: 760px) {
+            .topbar { padding: 14px 5vw; }
+            .brand { font-size: 11px; }
+            .navigation { gap: 14px; }
+            .navigation a { font-size: 11px; }
+            .section { min-height: 100svh; padding: 100px 7vw 70px; }
+            .section-art { display: none; }
+            .hero { min-height: 900px; align-items: flex-start; }
+            .hero-content { width: 100%; }
+            h1 { font-size: clamp(54px, 14vw, 82px); }
+            .hero-visual {
+                top: auto;
+                right: -9%;
+                bottom: 4%;
+                width: 110%;
+                height: 48%;
+                min-height: 350px;
+            }
+            .scene-caption { right: 14%; bottom: 8%; }
+            .member-grid { grid-template-columns: 1fr; }
+            .member-card {
+                display: grid;
+                min-height: 0;
+                grid-template-columns: 52px 1fr;
+                align-items: center;
+                column-gap: 16px;
+                padding: 18px;
+            }
+            .member-number { grid-row: span 2; margin: 0; }
+            .member-card h3 { margin: 0 0 4px; }
+            .summary-layout { grid-template-columns: 1fr; gap: 10px; }
+            .summary .section-heading { position: static; margin-bottom: 24px; }
+            .topic-list { grid-template-columns: repeat(4, minmax(180px, 1fr)); }
+            .topic { min-height: 0; }
+            .lab-layout { grid-template-columns: 1fr; gap: 30px; }
+            .lab-entry .section-heading { margin-bottom: 0; }
+        }
+
+        @media (max-width: 390px) {
+            .topbar { gap: 8px; padding-right: 4vw; padding-left: 4vw; }
+            .brand { gap: 6px; font-size: 9px; letter-spacing: 0.06em; }
+            .brand-mark { width: 24px; height: 24px; }
+            .navigation { gap: 6px; }
+            .navigation a { font-size: 9px; white-space: nowrap; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
+            .section-art { animation: none; }
+            .scroll-progress span { transition: none; }
+            .scroll-reveal-ready [data-reveal] { opacity: 1; translate: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#pembukaan"><span class="brand-mark">✳</span> Kelompok 3 </a>
+        <nav class="navigation" aria-label="Navigasi utama">
+            <a href="#pembukaan">Pembukaan</a>
+            <a href="#anggota">Anggota</a>
+            <a href="#rangkuman">Rangkuman</a>
+            <a href="#lab-maya">Lab Maya</a>
+        </nav>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </header>
+
+    <main>
+        <section class="section hero" id="pembukaan" aria-labelledby="hero-title">
+            <div class="hero-content" data-reveal="left">
+                <p class="eyebrow">Catatan kecil tentang kimia</p>
+                <h1 id="hero-title">Proses pembuatan<br><em>Biodisel</em></h1>
+                <p class="hero-copy">
+                    Mengenal materi proses pembuatan biodisel, mulai dari bahan baku hingga reaksi kimia yang terjadi.
+                </p>
+                <a class="hero-link" href="#anggota">Jelajahi halaman <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-visual" data-reveal="right">
+                <canvas id="chemistry-scene" role="img" aria-label="Ilustrasi tiga dimensi botol-botol kimia"></canvas>
+                <div class="scene-caption">Kelompok 3</div>
+            </div>
+            <span class="section-index" data-reveal>01 / 04</span>
+        </section>
+
+        <section class="section members" id="anggota" aria-labelledby="members-title">
+            <svg class="section-art section-art--atom" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="100" cy="100" rx="76" ry="30" />
+                    <ellipse cx="100" cy="100" rx="76" ry="30" transform="rotate(60 100 100)" />
+                    <ellipse cx="100" cy="100" rx="76" ry="30" transform="rotate(120 100 100)" />
+                </g>
+                <circle cx="100" cy="100" r="9" fill="currentColor" />
+                <circle cx="176" cy="100" r="5" fill="currentColor" />
+            </svg>
+            <div class="section-inner">
+                <div class="section-heading" data-reveal>
+                    <p class="eyebrow">Di balik eksperimen</p>
+                    <h2 id="members-title">Kenalan dengan tim kami.</h2>
+                    <p>Tiga orang, satu gak masuk.</p>
+                </div>
+                <div class="member-grid">
+                    <article class="member-card" data-reveal>
+                        <span class="member-number">01</span>
+                        <h3>Adnyana Rasyid</h3>
+                        <p>mecut ai</p>
+                    </article>
+                    <article class="member-card" data-reveal>
+                        <span class="member-number">02</span>
+                        <h3>Aghisna </h3>
+                        <p>mecut ai</p>
+                    </article>
+                    <article class="member-card" data-reveal>
+                        <span class="member-number">03</span>
+                        <h3>Berly</h3>
+                        <p>Gak masuk, sakit</p>
+                    </article>
+                </div>
+            </div>
+            <span class="section-index" data-reveal>02 / 04</span>
+        </section>
+
+        <section class="section summary" id="rangkuman" aria-labelledby="summary-title">
+            <svg class="section-art section-art--flask" viewBox="0 0 160 190" aria-hidden="true" focusable="false">
+                <path d="M58 16h44M68 16v57L30 145a15 15 0 0 0 13 23h74a15 15 0 0 0 13-23L92 73V16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" />
+                <path d="M49 126h62l18 25a10 10 0 0 1-9 14H40a10 10 0 0 1-9-14z" fill="currentColor" opacity=".28" />
+                <circle cx="67" cy="119" r="5" fill="currentColor" />
+                <circle cx="91" cy="105" r="4" fill="currentColor" />
+            </svg>
+            <div class="section-inner summary-layout">
+                <div class="section-heading" data-reveal="left">
+                    <p class="eyebrow">Inti pembelajaran</p>
+                    <h2 id="summary-title">Apa itu biodisel?</h2>
+                    <p>biodisel adalah bahan bakar yang berasal dari bahan organik, dan memiliki potensi sebagai alternatif energi terbarukan.</p>
+                </div>
+                <div>
+                    <div class="topic-list">
+                        <article class="topic" data-reveal>
+                            <span class="topic-number">01</span>
+                            <div>
+                                <h3>Bahan baku biodisel</h3>
+                                <p>Biodisel dapat diproduksi dari minyak nabati, minyak jelantah, atau lemak hewani yang mengandung trigliserida.</p>
+                            </div>
+                        </article>
+                        <article class="topic" data-reveal>
+                            <span class="topic-number">02</span>
+                            <div>
+                                <h3>Proses transesterifikasi</h3>
+                                <p>Minyak bereaksi dengan alkohol, umumnya metanol, dalam katalis basa untuk membentuk metil ester dan gliserol.</p>
+                            </div>
+                        </article>
+                        <article class="topic" data-reveal>
+                            <span class="topic-number">03</span>
+                            <div>
+                                <h3>Pemisahan produk</h3>
+                                <p>Biodisel dipisahkan dari gliserol, kemudian dicuci dan dikeringkan agar bebas air serta zat pengotor.</p>
+                            </div>
+                        </article>
+                        <article class="topic" data-reveal>
+                            <span class="topic-number">04</span>
+                            <div>
+                                <h3>Manfaat dan penggunaan</h3>
+                                <p>Biodisel merupakan bahan bakar terbarukan yang dapat digunakan pada mesin diesel dengan campuran atau secara khusus.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="summary-note" data-reveal>Kesimpulan: biodisel dibuat melalui transesterifikasi bahan berlemak menjadi bahan bakar yang lebih ramah lingkungan dan dapat terbarukan.</p>
+                </div>
+            </div>
+            <span class="section-index" data-reveal>03 / 04</span>
+        </section>
+
+        <section class="section lab-entry" id="lab-maya" aria-labelledby="lab-title">
+            <svg class="section-art section-art--leaf" viewBox="0 0 190 190" aria-hidden="true" focusable="false">
+                <path d="M153 35C95 35 48 52 41 96c-5 31 18 49 43 43 44-7 61-54 69-104Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" />
+                <path d="M42 151c23-34 51-57 92-85M80 115l-2-29m27 6 22 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5" />
+                <path d="M34 164c2-7 7-11 13-13" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5" />
+            </svg>
+            <div class="section-inner lab-layout">
+                <div class="section-heading" data-reveal="left">
+                    <p class="eyebrow">Saatnya mencoba</p>
+                    <h2 id="lab-title">Teori bertemu eksperimen.</h2>
+                    <p>
+                        Lanjutkan belajar di Lab Maya. Jelajahi peralatan virtual,
+                        amati proses eksperimen, dan temukan konsep kimia dengan cara
+                        yang lebih interaktif.
+                    </p>
+                    <a class="lab-button" href="halamn%202/indx%20(1).html" target="_blank" rel="noopener noreferrer">
+                        Masuk ke Lab Maya <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <div class="lab-panel" data-reveal="right">
+                    <p class="lab-panel-label">Yang bisa kamu temukan</p>
+                    <div class="lab-features">
+                        <article class="lab-feature">
+                            <span class="lab-feature-mark">01</span>
+                            <div>
+                                <h3>Eksperimen interaktif</h3>
+                                <p>Amati tahapan percobaan dalam lingkungan virtual.</p>
+                            </div>
+                        </article>
+                        <article class="lab-feature">
+                            <span class="lab-feature-mark">02</span>
+                            <div>
+                                <h3>Peralatan laboratorium</h3>
+                                <p>Kenali fungsi alat dan bahan yang sering digunakan.</p>
+                            </div>
+                        </article>
+                        <article class="lab-feature">
+                            <span class="lab-feature-mark">03</span>
+                            <div>
+                                <h3>Belajar dengan aman</h3>
+                                <p>Pahami prosedur sebelum melakukan percobaan nyata.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="lab-safety">Eksperimen nyata tetap harus mengikuti panduan guru dan aturan keselamatan laboratorium.</p>
+                </div>
+            </div>
+            <span class="section-index" data-reveal>04 / 04</span>
+        </section>
+    </main>
+
+    <script>
+        const progressBar = document.querySelector(".scroll-progress span");
+        let progressUpdatePending = false;
+
+        function updateScrollProgress() {
+            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollableHeight > 0
+                ? Math.min(window.scrollY / scrollableHeight, 1)
+                : 0;
+            progressBar.style.width = `${progress * 100}%`;
+            progressUpdatePending = false;
+        }
+
+        function requestScrollProgressUpdate() {
+            if (progressUpdatePending) return;
+            progressUpdatePending = true;
+            window.requestAnimationFrame(updateScrollProgress);
+        }
+
+        window.addEventListener("scroll", requestScrollProgressUpdate, { passive: true });
+        window.addEventListener("resize", requestScrollProgressUpdate);
+        updateScrollProgress();
+
+        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("scroll-reveal-ready");
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+            document.querySelectorAll("[data-reveal]").forEach((element) => {
+                revealObserver.observe(element);
+            });
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js";
+
+        const canvas = document.querySelector("#chemistry-scene");
+        const visual = document.querySelector(".hero-visual");
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+
+        let renderer;
+        try {
+            renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, stencil: true });
+        } catch (error) {
+            console.error("Three.js tidak dapat membuat renderer WebGL:", error);
+            canvas.setAttribute("aria-label", "Ilustrasi 3D tidak tersedia di browser ini.");
+        }
+
+        if (renderer) {
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.setClearColor(0x000000, 0);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 2.1));
+            const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
+            keyLight.position.set(-3, 5, 7);
+            scene.add(keyLight);
+
+            // Gradasi bertingkat agar bergaya kartun, tetapi tetap terlihat bervolume.
+            const gradient = new THREE.DataTexture(new Uint8Array([150, 205, 255]), 3, 1, THREE.RedFormat);
+            gradient.needsUpdate = true;
+            const toon = (color) => new THREE.MeshToonMaterial({ color, gradientMap: gradient });
+
+            // Warna diambil dari gambar referensi.
+            const OUTLINE = 0x4e2e22;
+            const outline = new THREE.MeshBasicMaterial({ color: OUTLINE, side: THREE.BackSide });
+            const brown = toon(OUTLINE);
+            const blue = toon(0x2f9fd6);
+            const yellow = toon(0xfdc30f);
+            const pink = toon(0xee8294);
+            const purple = toon(0x8663a8);
+            const gray = toon(0xa7a7a9);
+            const lightGray = toon(0xcbcbcd);
+            const darkGray = toon(0x77767a);
+            const rimBlue = toon(0xbfe0f3);
+            const glass = new THREE.MeshToonMaterial({
+                color: 0xcdeafa, gradientMap: gradient, transparent: true, opacity: 0.5, depthWrite: false
+            });
+
+            const LINE = 0.045;
+            const illustration = new THREE.Group();
+            scene.add(illustration);
+
+            // Benda padat beserta garis tepinya. make(p) membuat geometri yang diperbesar sebesar p.
+            function solid(make, material, parent, line = LINE) {
+                const mesh = new THREE.Mesh(make(0), material);
+                if (line) mesh.add(new THREE.Mesh(make(line), outline));
+                parent.add(mesh);
+                return mesh;
+            }
+            const sphere = (r, material, parent, line) =>
+                solid((p) => new THREE.SphereGeometry(r + p, 32, 24), material, parent, line);
+            const cylinder = (r, h, material, parent, line) =>
+                solid((p) => new THREE.CylinderGeometry(r + p, r + p, h + p * 2, 40), material, parent, line);
+
+            // Atom
+            const atom = new THREE.Group();
+            atom.position.set(0, 1.55, 0);
+            illustration.add(atom);
+            for (const angle of [0, Math.PI / 3, -Math.PI / 3]) {
+                const orbit = new THREE.Group();
+                orbit.rotation.z = angle;
+                atom.add(orbit);
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.04, 12, 128), brown);
+                ring.scale.y = 0.42;
+                ring.rotation.y = angle * 0.35;
+                orbit.add(ring);
+            }
+            sphere(0.36, blue, atom, 0.06);
+            const electrons = [[-1.05, 0.8, 0.2], [1.3, -0.15, -0.3], [-0.85, -0.8, 0.35]];
+            for (const [x, y, z] of electrons) sphere(0.15, yellow, atom).position.set(x, y, z);
+
+            // Bejana kaca: profil diputar 360° (LatheGeometry) sehingga benar-benar bulat.
+            function lathe(profile, pad) {
+                const points = profile.map(([r, y], i) => {
+                    const a = profile[Math.max(i - 1, 0)];
+                    const b = profile[Math.min(i + 1, profile.length - 1)];
+                    const dr = b[0] - a[0];
+                    const dy = b[1] - a[1];
+                    const length = Math.hypot(dr, dy) || 1;
+                    return new THREE.Vector2(Math.max(r + (dy / length) * pad, 0), y - (dr / length) * pad);
+                });
+                return new THREE.LatheGeometry(points, 48);
+            }
+
+            function vessel(profile, liquidProfile, liquid, stencilRef, order) {
+                const group = new THREE.Group();
+                illustration.add(group);
+                const geometry = lathe(profile, 0);
+
+                // Masker stencil: garis tepi hanya tampak di luar badan kaca.
+                const mask = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+                    colorWrite: false, depthWrite: false, depthTest: false,
+                    stencilWrite: true, stencilRef, stencilZPass: THREE.ReplaceStencilOp
+                }));
+                mask.renderOrder = order;
+                const edgeMaterial = outline.clone();
+                Object.assign(edgeMaterial, { stencilWrite: true, stencilRef, stencilFunc: THREE.NotEqualStencilFunc });
+                const edge = new THREE.Mesh(lathe(profile, LINE), edgeMaterial);
+                edge.renderOrder = order + 1;
+
+                group.add(mask, edge, new THREE.Mesh(geometry, glass));
+                group.add(new THREE.Mesh(lathe(liquidProfile, 0), liquid));
+                return group;
+            }
+
+            // Labu Erlenmeyer berisi cairan merah muda
+            const flask = vessel(
+                [[0, 0], [0.76, 0], [0.86, 0.05], [0.89, 0.15], [0.84, 0.27], [0.27, 1.35], [0.24, 1.48], [0.24, 1.98]],
+                [[0, 0.08], [0.72, 0.08], [0.79, 0.15], [0.76, 0.27], [0.47, 0.83], [0, 0.83]],
+                pink, 1, -4
+            );
+            flask.position.set(-1.4, -1.85, 0.4);
+            cylinder(0.34, 0.17, rimBlue, flask).position.y = 2.02;
+            for (const [x, y, z, r] of [[0.08, 1.05, 0.12, 0.11], [-0.07, 1.33, -0.03, 0.065]]) {
+                sphere(r, pink, flask, 0).position.set(x, y, z);
+            }
+
+            // Tabung reaksi berisi cairan ungu
+            const tube = vessel(
+                [[0, 0], [0.13, 0.025], [0.24, 0.11], [0.29, 0.24], [0.3, 0.38], [0.3, 1.6]],
+                [[0, 0.08], [0.12, 0.1], [0.2, 0.18], [0.23, 0.38], [0.23, 0.86], [0, 0.86]],
+                purple, 2, -2
+            );
+            tube.position.set(0.05, -1.85, 0.85);
+            cylinder(0.39, 0.17, rimBlue, tube).position.y = 1.64;
+            sphere(0.07, purple, tube, 0).position.set(0.06, 1.05, 0.05);
+            sphere(0.045, purple, tube, 0).position.set(-0.07, 1.25, 0);
+
+            // Mikroskop
+            const microscope = new THREE.Group();
+            microscope.position.set(1.15, -1.85, -0.45);
+            illustration.add(microscope);
+
+            const box = (w, h, d, material, x, y, z) => {
+                const mesh = solid((p) => new THREE.BoxGeometry(w + p * 2, h + p * 2, d + p * 2), material, microscope);
+                mesh.position.set(x, y, z);
+                return mesh;
+            };
+            box(1.75, 0.22, 0.95, gray, 0.15, 0.12, 0);                 // alas
+            const dome = cylinder(0.43, 0.14, lightGray, microscope);
+            dome.position.set(-0.15, 0.31, 0);
+            box(1.0, 0.13, 0.75, lightGray, -0.15, 0.82, 0);            // meja objek
+
+            const armCurve = new THREE.CatmullRomCurve3(
+                [[0.45, 0.25], [1.0, 0.6], [1.1, 1.15], [0.85, 1.65], [0.4, 1.85]]
+                    .map(([x, y]) => new THREE.Vector3(x, y, 0))
+            );
+            solid((p) => new THREE.TubeGeometry(armCurve, 64, 0.17 + p, 20), darkGray, microscope);
+
+            const optics = new THREE.Group();                           // tabung lensa
+            optics.position.set(0.35, 1.85, 0);
+            optics.rotation.z = -Math.PI / 3;
+            microscope.add(optics);
+            cylinder(0.24, 1.05, gray, optics).position.y = 0.15;
+            cylinder(0.29, 0.14, darkGray, optics).position.y = 0.72;
+            cylinder(0.17, 0.3, lightGray, optics).position.y = 0.9;
+            cylinder(0.15, 0.32, darkGray, optics).position.y = -0.5;
+
+            const knob = cylinder(0.17, 0.56, lightGray, microscope);   // pemutar fokus
+            knob.rotation.x = Math.PI / 2;
+            knob.position.set(1.08, 1.0, 0);
+
+            // Pusatkan ilustrasi pada sumbu putar.
+            illustration.children.forEach((child) => { child.position.y -= 0.45; });
+
+            const resize = () => {
+                const { width, height } = visual.getBoundingClientRect();
+                if (!width || !height) return;
+                camera.aspect = width / height;
+                const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+                // Jarak kamera dihitung agar objek tidak terpotong saat berputar.
+                camera.position.z = Math.max(2.65 / half, 2.8 / (half * camera.aspect)) + 1.4;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height, false);
+            };
+            new ResizeObserver(resize).observe(visual);
+            resize();
+
+            let pointerY = 0;
+            visual.addEventListener("pointermove", (event) => {
+                const bounds = visual.getBoundingClientRect();
+                pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 0.25;
+            });
+            visual.addEventListener("pointerleave", () => { pointerY = 0; });
+
+            const SECONDS_PER_TURN = 10;
+            const clock = new THREE.Clock();
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            function animate() {
+                const elapsed = clock.getElapsedTime();
+                if (!reducedMotion.matches) {
+                    illustration.rotation.y = (elapsed / SECONDS_PER_TURN) * Math.PI * 2;
+                    illustration.rotation.x += (pointerY - illustration.rotation.x) * 0.025;
+                    illustration.position.y = Math.sin(elapsed * 0.65) * 0.045;
+                }
+                renderer.render(scene, camera);
+                window.requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
